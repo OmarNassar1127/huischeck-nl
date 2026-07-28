@@ -1,0 +1,83 @@
+{
+  "name": "huischeck",
+  "version": "1.0.0",
+  "description": "Paste a Dutch house listing, get a scored due-diligence report: commute gates, erfpacht, neighbourhood safety, amenities, mortgage affordability and a condition read from the photos. Self-hosted, web dashboard included.",
+  "keywords": [
+    "huis-kopen",
+    "woning",
+    "funda",
+    "netherlands",
+    "nederland",
+    "dutch",
+    "due-diligence",
+    "erfpacht",
+    "hypotheek",
+    "nhg",
+    "maximale-hypotheek",
+    "startersvrijstelling",
+    "commute",
+    "neighbourhood",
+    "property",
+    "real-estate",
+    "self-hosted",
+    "dashboard",
+    "gemini",
+    "nextjs"
+  ],
+  "bin": {
+    "huischeck": "bin/huischeck.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "migrations",
+    "scripts",
+    "public",
+    "next.config.ts",
+    "postcss.config.mjs",
+    "tsconfig.json",
+    "next-env.d.ts",
+    ".env.example",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "add-user": "node scripts/add-user.mjs",
+    "init": "node bin/huischeck.js init"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "better-sqlite3": "^11.10.0",
+    "leaflet": "^1.9.4",
+    "next": "^16.2.12",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/leaflet": "^1.9.21",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.7.0"
+  },
+  "license": "MIT",
+  "author": "OmarNassar1127 (https://github.com/OmarNassar1127)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OmarNassar1127/huischeck-nl.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OmarNassar1127/huischeck-nl/issues"
+  },
+  "homepage": "https://github.com/OmarNassar1127/huischeck-nl#readme"
+}

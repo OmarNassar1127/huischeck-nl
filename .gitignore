@@ -1,0 +1,13 @@
+/node_modules
+/.next/
+/out/
+/build
+/data/
+/public/uploads/
+.env
+.env.local
+.env*.local
+.npmrc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
