@@ -17,16 +17,19 @@ export const DEFAULT_WEIGHTS: ScoringWeights = {
 };
 
 /**
- * Default buyer profile — drives the neighbourhood safety research until it
- * is edited on the Settings page. Editable so the research can be told who
- * is buying and what they care about.
+ * Default buyer profile, deliberately empty.
+ *
+ * This string is fed verbatim to the neighbourhood research to personalise
+ * what "safe" and "liveable" mean for whoever is buying. Shipping someone
+ * else's profile would quietly skew every report, so it starts blank and the
+ * research falls back to a generic buyer until you write your own on the
+ * Settings page.
+ *
+ * Write it in your own words. For example: who is buying, whether children
+ * are a factor, whether you care more about nightlife or quiet, how you get
+ * around, anything a local would ask before recommending a neighbourhood.
  */
-export const DEFAULT_HOUSEHOLD_CONTEXT =
-  "A couple, 27 and 24, planning to start a family soon. We want to raise " +
-  "children here, so a safe, family-friendly neighbourhood matters most: low " +
-  "crime and theft, but also calm low-traffic streets, playgrounds and green " +
-  "space nearby, schools and daycare within reach, and a settled, " +
-  "family-oriented community rather than a transient one.";
+export const DEFAULT_HOUSEHOLD_CONTEXT = "";
 
 function readSetting(key: string): string | null {
   const row = getDb()
