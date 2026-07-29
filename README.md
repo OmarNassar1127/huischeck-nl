@@ -31,7 +31,7 @@ npx huischeck               # → http://localhost:3000
 
 ---
 
-![The dashboard](docs/screenshots/dashboard.png)
+![The dashboard](https://raw.githubusercontent.com/OmarNassar1127/huischeck-nl/main/docs/screenshots/dashboard.png)
 
 Every property you scan gets one score and a plain verdict, so five houses
 compare side by side instead of living in five browser tabs.
@@ -43,7 +43,7 @@ compare side by side instead of living in five browser tabs.
 energy and renovation, neighbourhood, red flags. Any hard gate failing means
 "has dealbreakers" no matter how high the score.
 
-![Property report header](docs/screenshots/report.png)
+![Property report header](https://raw.githubusercontent.com/OmarNassar1127/huischeck-nl/main/docs/screenshots/report.png)
 
 **Money.** Max mortgage from the official lending tables, including the
 energy-label bonus. What it costs per month gross, what comes back through
@@ -51,13 +51,13 @@ hypotheekrenteaftrek, and what it really costs net. NHG and the
 startersvrijstelling checked against this specific price. Every figure is
 computed in code, not by a model.
 
-![Affordability panel](docs/screenshots/money.png)
+![Affordability panel](https://raw.githubusercontent.com/OmarNassar1127/huischeck-nl/main/docs/screenshots/money.png)
 
 **Commute.** Every reference location, by car, off-peak and at rush hour, with
 the routes drawn. The gate uses the rush-hour number, because that is the one
 you actually live with.
 
-![Commute and location panel](docs/screenshots/commute.png)
+![Commute and location panel](https://raw.githubusercontent.com/OmarNassar1127/huischeck-nl/main/docs/screenshots/commute.png)
 
 </details>
 
