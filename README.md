@@ -36,9 +36,6 @@ npx huischeck               # → http://localhost:3000
 Every property you scan gets one score and a plain verdict, so five houses
 compare side by side instead of living in five browser tabs.
 
-<details>
-<summary><b>More screenshots</b> — the report, affordability, commute map</summary>
-
 **The report.** Six tiles across the top: affordability, commute, erfpacht,
 energy and renovation, neighbourhood, red flags. Any hard gate failing means
 "has dealbreakers" no matter how high the score.
@@ -58,8 +55,6 @@ the routes drawn. The gate uses the rush-hour number, because that is the one
 you actually live with.
 
 ![Commute and location panel](https://raw.githubusercontent.com/OmarNassar1127/huischeck-nl/main/docs/screenshots/commute.png)
-
-</details>
 
 ---
 

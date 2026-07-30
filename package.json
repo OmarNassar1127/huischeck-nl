@@ -1,6 +1,6 @@
 {
   "name": "huischeck",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Paste a Dutch house listing, get a scored due-diligence report: commute gates, erfpacht, neighbourhood safety, amenities, mortgage affordability and a condition read from the photos. Self-hosted, web dashboard included.",
   "keywords": [
     "huis-kopen",
