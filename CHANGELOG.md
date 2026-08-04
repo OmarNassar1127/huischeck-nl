@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.3
+
+- Added AGENTS.md: the invariants that fail silently rather than loudly, chiefly
+  that deterministic logic stays in code, that grounding and `responseSchema` are
+  never combined on Gemini 3, and that no default ever carries personal data.
+  `CLAUDE.md` points at it.
+
+## 1.0.2
+
+- All four screenshots now render inline in the README, on GitHub and on npm.
+
 ## 1.0.1
 
 - **Removed a seeded household profile that described a specific couple.** It

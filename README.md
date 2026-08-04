@@ -228,6 +228,16 @@ migrations/         plain .sql, applied at startup, tracked in _migrations
 scripts/            add-user + engine assertion harnesses
 ```
 
+## Docs
+
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — the scan pipeline, the scoring model,
+  and where each number comes from
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — adding a research task, updating the
+  lending norms
+- [AGENTS.md](./AGENTS.md) — for coding agents: the invariants that break
+  quietly, including the two Gemini rules that cost the most to relearn
+- [SECURITY.md](./SECURITY.md)
+
 ## Related
 
 - [`huurradar`](https://github.com/OmarNassar1127/huurradar) — the renting-side counterpart: watches six platforms and tells you the moment something matches
