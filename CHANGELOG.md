@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+- Installs on Node 24 and later again. The old `better-sqlite3` 11 has no ready-made
+  file for them, so the install tried to compile it and failed. Now version 13.
+- Needs Node 22 or newer. Node 20 no longer gets updates.
+
 ## 1.0.3
 
 - Added AGENTS.md: the invariants that fail silently rather than loudly, chiefly

@@ -107,7 +107,7 @@ Settings. Any hard gate failing means "has dealbreakers" regardless of score.
 
 ## Install
 
-Node 20 or newer. You need two API keys, both with a free tier that covers
+Node 22 or newer. You need two API keys, both with a free tier that covers
 personal use.
 
 **Try it:**
