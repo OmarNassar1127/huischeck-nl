@@ -5,6 +5,10 @@
 - Installs on Node 24 and later again. The old `better-sqlite3` 11 has no ready-made
   file for them, so the install tried to compile it and failed. Now version 13.
 - Needs Node 22 or newer. Node 20 no longer gets updates.
+- `npx huischeck` starts. The packages that the first build needs were development
+  packages, so an install from npm did not have them and the build failed.
+- `npx huischeck add-user` works before the first start, as the quick start says. It
+  makes the database.
 
 ## 1.0.3
 

@@ -16,6 +16,7 @@
 // Running it for a username that already exists RESETS that account's password.
 
 import { randomBytes, scryptSync } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
@@ -35,6 +36,23 @@ function dataDir() {
   return override && override.length > 0
     ? override
     : join(process.cwd(), "data");
+}
+
+// Same as applyMigrations() in src/db/index.ts: each .sql file once, in filename order, noted in _migrations.
+function applyMigrations(db) {
+  const dir = join(import.meta.dirname, "..", "migrations");
+  db.exec(
+    "CREATE TABLE IF NOT EXISTS _migrations (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT (datetime('now')));",
+  );
+  const applied = new Set(db.prepare("SELECT name FROM _migrations").all().map((r) => r.name));
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
+    if (applied.has(file)) continue;
+    const sql = readFileSync(join(dir, file), "utf8");
+    db.transaction(() => {
+      db.exec(sql);
+      db.prepare("INSERT INTO _migrations (name) VALUES (?)").run(file);
+    })();
+  }
 }
 
 // Read a line from the terminal without echoing what is typed.
@@ -73,24 +91,16 @@ async function main() {
   const Database = require("better-sqlite3");
   let db;
   try {
-    db = new Database(dbPath, { fileMustExist: true });
-  } catch {
+    // The quick start adds a user before the first start, so the database may not exist yet.
+    if (!existsSync(dbPath)) console.log(`New database: ${dbPath}`);
+    mkdirSync(dataDir(), { recursive: true });
+    db = new Database(dbPath);
+    db.pragma("journal_mode = WAL");
+    db.pragma("foreign_keys = ON");
+    applyMigrations(db);
+  } catch (err) {
     console.error(`Cannot open the database at: ${dbPath}`);
-    console.error("Set HUISCHECK_DATA_DIR to the deployment's data dir, e.g.:");
-    console.error(
-      "  HUISCHECK_DATA_DIR=~/.huischeck node scripts/add-user.mjs <username>",
-    );
-    process.exit(1);
-  }
-
-  const hasUsersTable = db
-    .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='users'")
-    .get();
-  if (!hasUsersTable) {
-    console.error("The 'users' table does not exist yet.");
-    console.error(
-      "Start the huischeck service once so it runs DB migrations, then retry.",
-    );
+    console.error(err instanceof Error ? err.message : String(err));
     process.exit(1);
   }
 
